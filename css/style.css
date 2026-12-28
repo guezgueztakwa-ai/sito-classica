@@ -46,9 +46,17 @@ body {
   background-color: var(--bianco);
 }
 
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
 img {
   display: block;
   width: 100%;
+  height: auto;
 }
 
 a {
@@ -84,20 +92,62 @@ h2 + p {
   background-color: var(--grigio-chiaro);
 }
 
+/* GRIGLIA: Bootstrap a 12 colonne, con le misure del progetto Figma
+   (margini di 40px e 20px di spazio tra le colonne) */
+:root {
+  --margine: 40px;
+}
+
+.container {
+  max-width: 1440px;
+  padding: 0 var(--margine);
+}
+
+.row {
+  --bs-gutter-x: 20px;
+}
+
+/* foto che arriva fino al bordo dello schermo */
+main {
+  overflow-x: clip;
+}
+
+.foto-piena {
+  position: relative;
+  height: 100%;
+  min-height: 500px;
+}
+
+.foto-piena img {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+}
+
+.bordo-sinistro {
+  margin-left: calc(-1 * max(var(--margine), (100vw - 1360px) / 2));
+}
+
+.bordo-destro {
+  margin-right: calc(-1 * max(var(--margine), (100vw - 1360px) / 2));
+}
+
 /* MENU */
 .menu {
   position: sticky;
   top: 0;
   z-index: 10;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  height: 100px;
-  padding: 0 40px;
   font-weight: 700;
   line-height: 22px;
   color: var(--bianco);
   background-color: var(--antracite);
+}
+
+.menu .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
 }
 
 .menu nav {
@@ -140,7 +190,7 @@ footer a:hover {
 /* APERTURA */
 .apertura {
   height: 800px;
-  padding: 44px 155px;
+  padding: 44px 0;
   background: url("../img/apertura.jpg") center / cover;
 }
 
@@ -152,68 +202,28 @@ footer a:hover {
   margin-top: 14px;
 }
 
-/* SEZIONE A METÀ: foto da una parte, testo dall'altra */
-.meta {
-  display: grid;
-  grid-template-columns: 710fr 730fr;
-  min-height: 500px;
-}
-
-.meta-foto {
-  position: relative;
-}
-
-.meta-foto img {
-  position: absolute;
-  height: 100%;
-  object-fit: cover;
-}
-
-.meta-testo {
+/* testo di fianco alla foto */
+.testo {
   align-self: center;
-  max-width: 595px;
-  padding: 40px 40px 40px 115px;
-}
-
-.meta-testo p:not(.etichetta) {
-  max-width: 440px;
-}
-
-.foto-a-destra {
-  grid-template-columns: 730fr 710fr;
-}
-
-.foto-a-destra .meta-foto {
-  order: 2;
-}
-
-.foto-a-destra .meta-testo {
-  max-width: 635px;
-  padding-left: 155px;
+  padding-top: 40px;
+  padding-bottom: 40px;
 }
 
 /* UNIVERSITÀ */
 .universita {
-  display: grid;
-  grid-template-columns: 690px 440px;
   min-height: 320px;
-  padding: 100px 155px;
-  background-color: var(--grigio-chiaro);
+  padding: 100px 0;
 }
 
-/* TITOLO LARGO (TUFF e Le mie passioni) */
-.titolo-largo {
-  max-width: 940px;
-  margin-left: 270px;
-  padding: 120px 0;
-}
-
-.titolo-largo p {
-  max-width: 670px;
+/* TITOLI LARGHI */
+.titolo-tuff {
+  padding-top: 120px;
+  padding-bottom: 120px;
 }
 
 .titolo-passioni {
-  padding: 90px 0 100px;
+  padding-top: 90px;
+  padding-bottom: 100px;
 }
 
 /* FOTO: si allargano quando ci passi sopra e si aprono al clic */
@@ -231,12 +241,10 @@ footer a:hover {
 }
 
 .foto-grande {
-  margin: 0 40px;
   aspect-ratio: 1360 / 600;
 }
 
 .foto-media {
-  margin: 20px 155px 50px;
   aspect-ratio: 1130 / 600;
 }
 
@@ -254,22 +262,17 @@ footer a:hover {
   margin-bottom: 50px;
 }
 
-#progetti .foto-grande {
+.spazio-gomma {
+  margin-top: 20px;
   margin-bottom: 50px;
 }
 
 /* CONTATTI */
 .contatti {
-  display: grid;
-  grid-template-columns: 690px 210px 1fr;
-  align-items: center;
-  column-gap: 0;
-  min-height: 400px;
-  padding: 0 135px 0 155px;
+  padding: 128px 0;
 }
 
 .contatti-testo {
-  max-width: 440px;
   padding-bottom: 18px;
 }
 
@@ -278,6 +281,7 @@ footer a:hover {
 }
 
 .bottone {
+  display: block;
   padding: 13px;
   text-align: center;
   color: var(--bianco);
@@ -291,7 +295,7 @@ footer a:hover {
 }
 
 .email {
-  margin-left: 20px;
+  margin-left: 10px;
 }
 
 .email:hover {
@@ -300,18 +304,10 @@ footer a:hover {
 
 /* FOOTER */
 footer {
-  display: grid;
-  grid-template-columns: 460px 190px 193px 193px 1fr;
-  align-items: start;
-  min-height: 216px;
-  padding: 40px 155px 43px;
+  padding: 40px 0 43px;
   line-height: 24px;
   color: var(--bianco);
   background-color: var(--antracite);
-}
-
-.footer-info {
-  grid-row: span 2;
 }
 
 .footer-info p + p {
@@ -322,8 +318,13 @@ footer {
   margin-top: 19px;
 }
 
+.footer-link {
+  display: grid;
+  grid-template-columns: 190px 193px 193px 1fr;
+}
+
 .torna-su {
-  grid-column: 5;
+  grid-column: 4;
   align-self: end;
 }
 
@@ -461,45 +462,34 @@ footer a:hover {
   }
 }
 
-/* SCHERMI PIÙ PICCOLI */
+/* TABLET */
 @media (max-width: 1200px) {
+  h1,
+  h2 {
+    font-size: 44px;
+    line-height: 46px;
+  }
+
   .apertura {
-    padding: 44px 60px;
+    background-position: 25% center;
   }
 
-  .meta-testo,
-  .foto-a-destra .meta-testo {
-    padding: 40px 60px;
-  }
-
-  .universita {
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-    padding: 80px 60px;
-  }
-
-  .titolo-largo {
-    margin: 0 60px;
-  }
-
-  .contatti {
-    grid-template-columns: 1fr 210px auto;
-    column-gap: 20px;
-    padding: 0 60px;
+  .footer-link {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .email {
     margin-left: 0;
-  }
-
-  footer {
-    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
-    padding: 40px 60px;
+    font-size: 18px;
   }
 }
 
-/* TELEFONO */
-@media (max-width: 800px) {
+/* TELEFONO (sotto i 768px Bootstrap mette le colonne una sotto l'altra) */
+@media (max-width: 767.98px) {
+  :root {
+    --margine: 20px;
+  }
+
   html {
     scroll-padding-top: 84px;
   }
@@ -510,12 +500,11 @@ footer a:hover {
     line-height: 42px;
   }
 
-  .menu {
+  .menu .container {
     flex-direction: column;
     justify-content: center;
     gap: 6px;
     height: 84px;
-    padding: 0 20px;
   }
 
   .menu nav {
@@ -525,60 +514,48 @@ footer a:hover {
 
   .apertura {
     height: 560px;
-    padding: 32px 20px;
+    padding: 32px 0;
     background-position: 12% center;
   }
 
-  .meta,
-  .foto-a-destra {
-    grid-template-columns: 1fr;
-  }
-
-  .foto-a-destra .meta-foto {
-    order: 0;
-  }
-
-  .meta-foto {
+  .foto-piena {
+    min-height: 0;
+    margin-left: -20px;
+    margin-right: -20px;
     aspect-ratio: 710 / 500;
   }
 
-  .meta-testo,
-  .foto-a-destra .meta-testo {
-    padding: 40px 20px 50px;
+  .testo {
+    padding-bottom: 50px;
   }
 
   .universita {
-    grid-template-columns: 1fr;
-    gap: 18px;
-    padding: 50px 20px;
+    padding: 50px 0;
   }
 
-  .titolo-largo {
-    margin: 0 20px;
-    padding: 60px 0 40px;
+  .universita p {
+    margin-top: 18px;
   }
 
-  .foto-grande,
-  .foto-media {
-    margin-left: 20px;
-    margin-right: 20px;
+  .titolo-tuff,
+  .titolo-passioni {
+    padding-top: 60px;
+    padding-bottom: 40px;
   }
 
   .contatti {
-    grid-template-columns: 1fr;
-    justify-items: start;
-    gap: 16px;
-    padding: 60px 20px;
+    padding: 60px 0;
   }
 
   .bottone {
     width: 210px;
+    margin-bottom: 16px;
   }
 
-  footer {
+  .footer-link {
     grid-template-columns: 1fr;
     gap: 12px;
-    padding: 40px 20px;
+    margin-top: 24px;
   }
 
   .torna-su {
