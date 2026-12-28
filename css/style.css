@@ -1,0 +1,598 @@
+/* ==========================================
+   Takwa Guezguez, sito classico
+   ========================================== */
+
+/* FONT: Jaldi (Google Fonts) */
+@font-face {
+  font-family: "Jaldi";
+  src: url("../font/jaldi-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Jaldi";
+  src: url("../font/jaldi-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* COLORI */
+:root {
+  --antracite: #333333;
+  --grigio: #CACACA;
+  --grigio-chiaro: #F5F5F5;
+  --bianco: #FFFFFF;
+  --rosso: #DC5342;
+}
+
+/* BASE */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px; /* altezza del menu fisso */
+}
+
+body {
+  font-family: "Jaldi", sans-serif;
+  font-size: 20px;
+  line-height: 28px;
+  color: var(--antracite);
+  background-color: var(--bianco);
+}
+
+img {
+  display: block;
+  width: 100%;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a:focus-visible {
+  outline: 3px solid var(--rosso);
+  outline-offset: 3px;
+}
+
+h1,
+h2 {
+  font-size: 60px;
+  line-height: 60px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.etichetta {
+  margin-bottom: 12px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--rosso);
+}
+
+h2 + p {
+  margin-top: 18px;
+}
+
+.grigio {
+  background-color: var(--grigio-chiaro);
+}
+
+/* MENU */
+.menu {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 100px;
+  padding: 0 40px;
+  font-weight: 700;
+  line-height: 22px;
+  color: var(--bianco);
+  background-color: var(--antracite);
+}
+
+.menu nav {
+  display: flex;
+  gap: 42px;
+}
+
+.menu a,
+footer a {
+  transition: color 0.2s;
+}
+
+.menu a:hover,
+footer a:hover {
+  color: var(--rosso);
+}
+
+/* LINK */
+.link {
+  display: inline-block;
+  font-weight: 700;
+  line-height: 24px;
+  transition: transform 0.25s, color 0.25s;
+}
+
+.link:hover {
+  transform: translateX(8px);
+  text-decoration: underline;
+}
+
+.link-rosso {
+  margin-top: 20px;
+  color: var(--rosso);
+}
+
+.link-rosso:hover {
+  color: var(--antracite);
+}
+
+/* APERTURA */
+.apertura {
+  height: 800px;
+  padding: 44px 155px;
+  background: url("../img/apertura.jpg") center / cover;
+}
+
+.apertura .etichetta {
+  color: var(--antracite);
+}
+
+.apertura .link {
+  margin-top: 14px;
+}
+
+/* SEZIONE A METÀ: foto da una parte, testo dall'altra */
+.meta {
+  display: grid;
+  grid-template-columns: 710fr 730fr;
+  min-height: 500px;
+}
+
+.meta-foto {
+  position: relative;
+}
+
+.meta-foto img {
+  position: absolute;
+  height: 100%;
+  object-fit: cover;
+}
+
+.meta-testo {
+  align-self: center;
+  max-width: 595px;
+  padding: 40px 40px 40px 115px;
+}
+
+.meta-testo p:not(.etichetta) {
+  max-width: 440px;
+}
+
+.foto-a-destra {
+  grid-template-columns: 730fr 710fr;
+}
+
+.foto-a-destra .meta-foto {
+  order: 2;
+}
+
+.foto-a-destra .meta-testo {
+  max-width: 635px;
+  padding-left: 155px;
+}
+
+/* UNIVERSITÀ */
+.universita {
+  display: grid;
+  grid-template-columns: 690px 440px;
+  min-height: 320px;
+  padding: 100px 155px;
+  background-color: var(--grigio-chiaro);
+}
+
+/* TITOLO LARGO (TUFF e Le mie passioni) */
+.titolo-largo {
+  max-width: 940px;
+  margin-left: 270px;
+  padding: 120px 0;
+}
+
+.titolo-largo p {
+  max-width: 670px;
+}
+
+.titolo-passioni {
+  padding: 90px 0 100px;
+}
+
+/* FOTO: si allargano quando ci passi sopra e si aprono al clic */
+.foto {
+  display: block;
+  overflow: hidden;
+}
+
+.foto img {
+  transition: transform 0.4s ease-out;
+}
+
+.foto:hover img {
+  transform: scale(1.04);
+}
+
+.foto-grande {
+  margin: 0 40px;
+  aspect-ratio: 1360 / 600;
+}
+
+.foto-media {
+  margin: 20px 155px 50px;
+  aspect-ratio: 1130 / 600;
+}
+
+.foto-grande img,
+.foto-media img {
+  height: 100%;
+  object-fit: cover;
+}
+
+.spazio-sopra {
+  margin-top: 50px;
+}
+
+.spazio-sotto {
+  margin-bottom: 50px;
+}
+
+#progetti .foto-grande {
+  margin-bottom: 50px;
+}
+
+/* CONTATTI */
+.contatti {
+  display: grid;
+  grid-template-columns: 690px 210px 1fr;
+  align-items: center;
+  column-gap: 0;
+  min-height: 400px;
+  padding: 0 135px 0 155px;
+}
+
+.contatti-testo {
+  max-width: 440px;
+  padding-bottom: 18px;
+}
+
+.contatti-testo h2 + p {
+  margin-top: 10px;
+}
+
+.bottone {
+  padding: 13px;
+  text-align: center;
+  color: var(--bianco);
+  background-color: var(--antracite);
+  transition: background-color 0.2s;
+}
+
+.bottone:hover {
+  font-weight: 700;
+  background-color: var(--rosso);
+}
+
+.email {
+  margin-left: 20px;
+}
+
+.email:hover {
+  text-decoration: underline;
+}
+
+/* FOOTER */
+footer {
+  display: grid;
+  grid-template-columns: 460px 190px 193px 193px 1fr;
+  align-items: start;
+  min-height: 216px;
+  padding: 40px 155px 43px;
+  line-height: 24px;
+  color: var(--bianco);
+  background-color: var(--antracite);
+}
+
+.footer-info {
+  grid-row: span 2;
+}
+
+.footer-info p + p {
+  margin-top: 9px;
+}
+
+.footer-info p:nth-child(2) {
+  margin-top: 19px;
+}
+
+.torna-su {
+  grid-column: 5;
+  align-self: end;
+}
+
+footer a:hover {
+  font-weight: 700;
+}
+
+/* FOTO APERTE
+   Ogni foto grande è nascosta. Quando clicchi una foto, il link porta
+   al suo id e :target la fa vedere. "#chiudi" la nasconde di nuovo. */
+.foto-aperta {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: var(--antracite);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.3s, visibility 0.3s;
+}
+
+.foto-aperta:target {
+  visibility: visible;
+  opacity: 1;
+}
+
+.foto-aperta img {
+  position: relative;
+  width: auto;
+  max-width: calc(100% - 240px);
+  max-height: calc(100vh - 180px);
+  pointer-events: none;
+}
+
+/* copre tutto lo schermo: cliccando ovunque la foto si chiude */
+.sfondo {
+  position: absolute;
+  inset: 0;
+}
+
+.chiudi {
+  position: absolute;
+  top: 30px;
+  right: 40px;
+  font-weight: 700;
+  color: var(--bianco);
+  transition: color 0.2s;
+}
+
+.freccia {
+  position: absolute;
+  top: calc(50% - 32px);
+  width: 64px;
+  height: 64px;
+  font-size: 0;
+}
+
+/* la freccia è disegnata con due linee */
+.freccia::before,
+.freccia::after {
+  content: "";
+  position: absolute;
+  transition: border-color 0.2s, background-color 0.2s;
+}
+
+.freccia::before {
+  top: 31px;
+  left: 19px;
+  width: 26px;
+  height: 2px;
+  background-color: var(--bianco);
+}
+
+.freccia::after {
+  top: 25px;
+  width: 12px;
+  height: 12px;
+  border: solid var(--bianco);
+}
+
+.indietro {
+  left: 40px;
+}
+
+.indietro::after {
+  left: 20px;
+  border-width: 0 0 2px 2px;
+  transform: rotate(45deg);
+}
+
+.avanti {
+  right: 40px;
+}
+
+.avanti::after {
+  right: 20px;
+  border-width: 2px 2px 0 0;
+  transform: rotate(45deg);
+}
+
+.chiudi:hover {
+  color: var(--rosso);
+}
+
+.freccia:hover::before {
+  background-color: var(--rosso);
+}
+
+.freccia:hover::after {
+  border-color: var(--rosso);
+}
+
+@media (max-width: 800px) {
+  .foto-aperta img {
+    max-width: calc(100% - 40px);
+  }
+
+  .chiudi {
+    right: 20px;
+  }
+
+  .freccia {
+    top: auto;
+    bottom: 10px;
+  }
+
+  .indietro {
+    left: 10px;
+  }
+
+  .avanti {
+    right: 10px;
+  }
+}
+
+/* SCHERMI PIÙ PICCOLI */
+@media (max-width: 1200px) {
+  .apertura {
+    padding: 44px 60px;
+  }
+
+  .meta-testo,
+  .foto-a-destra .meta-testo {
+    padding: 40px 60px;
+  }
+
+  .universita {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding: 80px 60px;
+  }
+
+  .titolo-largo {
+    margin: 0 60px;
+  }
+
+  .contatti {
+    grid-template-columns: 1fr 210px auto;
+    column-gap: 20px;
+    padding: 0 60px;
+  }
+
+  .email {
+    margin-left: 0;
+  }
+
+  footer {
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    padding: 40px 60px;
+  }
+}
+
+/* TELEFONO */
+@media (max-width: 800px) {
+  html {
+    scroll-padding-top: 84px;
+  }
+
+  h1,
+  h2 {
+    font-size: 40px;
+    line-height: 42px;
+  }
+
+  .menu {
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    height: 84px;
+    padding: 0 20px;
+  }
+
+  .menu nav {
+    gap: 20px;
+    font-size: 18px;
+  }
+
+  .apertura {
+    height: 560px;
+    padding: 32px 20px;
+    background-position: 12% center;
+  }
+
+  .meta,
+  .foto-a-destra {
+    grid-template-columns: 1fr;
+  }
+
+  .foto-a-destra .meta-foto {
+    order: 0;
+  }
+
+  .meta-foto {
+    aspect-ratio: 710 / 500;
+  }
+
+  .meta-testo,
+  .foto-a-destra .meta-testo {
+    padding: 40px 20px 50px;
+  }
+
+  .universita {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 50px 20px;
+  }
+
+  .titolo-largo {
+    margin: 0 20px;
+    padding: 60px 0 40px;
+  }
+
+  .foto-grande,
+  .foto-media {
+    margin-left: 20px;
+    margin-right: 20px;
+  }
+
+  .contatti {
+    grid-template-columns: 1fr;
+    justify-items: start;
+    gap: 16px;
+    padding: 60px 20px;
+  }
+
+  .bottone {
+    width: 210px;
+  }
+
+  footer {
+    grid-template-columns: 1fr;
+    gap: 12px;
+    padding: 40px 20px;
+  }
+
+  .torna-su {
+    grid-column: 1;
+  }
+}
+
+/* Per chi ha disattivato le animazioni nel computer */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}
